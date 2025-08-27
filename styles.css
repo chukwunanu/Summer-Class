@@ -1,0 +1,55 @@
+h1{
+    color: rgb(109, 138, 192);
+    font-size: 50px;
+    font-family: 'Courier New', Courier, monospace;
+    border: 2px solid rgb(26, 7, 84);
+    padding: 3px;
+}
+
+p {
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+}
+
+table, th, td {
+    /* border: 2px;
+    border-style: solid;
+    border-color: rgb(26, 7, 84); */
+
+    border: 2px solid rgb(26, 7, 84);
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+}
+
+th, td {
+    padding: 10px;
+}
+
+tr:nth-child(odd) {
+    background-color: rgb(240, 240, 240);
+}
+
+tr:hover {
+    background-color: rgb(200, 200, 200);
+}
+
+li {
+    display: inline;
+    text-decoration: none;
+}
+
+span {
+    display: block ;
+}
+
+.city {
+    
+}
+
+#header {
+
+}

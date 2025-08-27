@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f4f8;
+      color: #333;
+    }
+
+    /* max-width container */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    /* profile section */
+    .profile {
+      display: flex; /* using display */
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    .profile img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #4f46e5;
+    }
+
+    /* z-index badge */
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 120px;
+      background: #f97316;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    .about {
+      flex: 1;
+    }
+
+    .about h2 {
+      margin: 0;
+      color: #4f46e5;
+    }
+
+    /* overflow section */
+    .hobbies {
+      margin-top: 20px;
+    }
+
+    .hobbies-box {
+      height: 100px;
+      overflow: auto; /* to demonstrate overflow */
+      border: 1px solid #ccc;
+      padding: 10px;
+      background: #f9fafb;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+      font-size: 14px;
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>About Me</h1>
+    </header>
+
+    <section class="profile">
+      <img src="https://via.placeholder.com/150" alt="Profile Picture">
+      <div class="badge">Student</div>
+      <div class="about">
+        <h2>Jane Doe</h2>
+        <p>Hello! I'm a teenager learning web design. This is my simple landing page.</p>
+      </div>
+    </section>
+
+    <section class="hobbies">
+      <h3>My Hobbies</h3>
+      <div class="hobbies-box">
+        <p>I love drawing, playing football, reading novels, coding small projects, watching movies, listening to music, learning new skills, and spending time with friends.</p>
+        <p>This is a box. write about yourself here.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with ❤️ using HTML & CSS</p>
+    </footer>
+  </div>
+</body>
+</html>

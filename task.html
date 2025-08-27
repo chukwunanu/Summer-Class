@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Classwork — Display · max-width · z-index · Overflow</title>
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900 */
+      --muted:#334155;       /* slate-600 */
+      --text:#e5e7eb;        /* gray-200 */
+      --accent:#22d3ee;      /* cyan-400 */
+      --accent2:#a78bfa;     /* violet-400 */
+      --accent3:#f472b6;     /* pink-400 */
+      --card:#1f2937;        /* gray-800 */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#0b1026);
+      color:var(--text);
+    }
+
+    /* ===== 1) max-width container ===== */
+    .container{
+      max-width: 900px;           /* <— key property */
+      margin: 0 auto;             /* centers the fixed-width area */
+      padding: 2rem 1rem;         
+    }
+
+    header{
+      position: relative;
+      background: radial-gradient(1200px 400px at 10% -10%, rgba(34,211,238,.25), transparent),
+                  radial-gradient(1000px 400px at 90% 0%, rgba(167,139,250,.2), transparent);
+      border-bottom:1px solid #233;
+    }
+    .title{
+      font-size: clamp(1.4rem, 2.5vw + 1rem, 3rem);
+      margin:0 0 .5rem;
+    }
+    .subtitle{color:#cbd5e1;margin:0}
+
+    /* ===== 2) z-index demo (layered badges over a poster) ===== */
+    .poster{
+      position: relative; /* establishes stacking context for absolutely positioned children */
+      background: var(--card);
+      border:1px solid #22313a;
+      border-radius: 16px;
+      padding: 2.5rem 1rem;
+      overflow:hidden; /* so the confetti corner can clip */
+    }
+    .poster .box{
+      height: 160px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+      border-radius: 12px;
+      filter: saturate(0.9);
+    }
+    .badge{
+      position:absolute; top:12px; left:12px;
+      background:#0b1320; border:1px solid #2c3e50; border-radius:999px; padding:.35rem .75rem;
+      font-weight:700; letter-spacing:.02em;
+    }
+    .badge.low{ z-index: 1; }
+    .badge.high{ z-index: 3; box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .corner-confetti{
+      position:absolute; right:-30px; top:-30px; width:180px; height:180px; transform:rotate(35deg);
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 10px, rgba(255,255,255,.02) 10px 20px);
+      z-index: 2; /* sits between low and high badges */
+      pointer-events:none;
+    }
+
+    /* ===== 3) display property demos ===== */
+    section{margin:2rem 0}
+    h2{font-size:1.25rem; margin:.25rem 0 1rem; color:#d1d5db}
+    .panel{background:var(--panel); border:1px solid #223; border-radius:14px; padding:1rem}
+    .explain{color:#94a3b8; font-size:.95rem; margin:.5rem 0 1rem}
+
+    .display-row{border:1px dashed #2b3a46; padding:1rem; border-radius:12px; background:#0c1424}
+    .tag{font-size:.8rem; color:#93c5fd; background:#0b1320; border:1px solid #1f2a38; padding:.1rem .45rem; border-radius:6px}
+
+    /* Block (default) — each on a new line, full width */
+    .block-demo .box{ display:block; background:#132236; color:#e2e8f0; margin:.4rem 0; padding:.6rem 1rem; border-radius:10px }
+
+    /* Inline — sits in the same line, width = content */
+    .inline-demo .pill{ display:inline; background:#1e293b; padding:.2rem .5rem; margin-right:.35rem; border-radius:999px }
+
+    /* Inline-block — sits inline but respects width/height */
+    .inline-block-demo .tile{ display:inline-block; width:120px; height:70px; margin:.35rem; background:#16233a; border:1px solid #2a3b55; border-radius:10px; text-align:center; padding-top:22px }
+
+    /* Bonus: flex/grid quick peek (still "display") */
+    .flex-demo{ display:flex; gap:.5rem; flex-wrap:wrap }
+    .flex-demo .card{ flex:1 1 160px; background:#152238; border:1px solid #233449; border-radius:12px; padding:1rem }
+
+    .grid-demo{ display:grid; gap:.5rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .grid-demo .card{ background:#152238; border:1px solid #233449; border-radius:12px; padding:1rem }
+
+    /* ===== 4) overflow demos ===== */
+    .overflow-grid{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)) }
+    .overflow-demo{ background:#0c1424; border:1px solid #213044; border-radius:12px; padding:1rem }
+    .demo-box{ height:100px; border-radius:10px; background:#0b1320; border:1px dashed #25415a; padding:.5rem; }
+    .scroll{ overflow:auto }
+    .hidden{ overflow:hidden }
+    .visible{ overflow:visible }
+
+    footer{opacity:.75; font-size:.9rem; border-top:1px solid #223; padding:1rem 0; margin-top:2rem}
+    code{background:#0b1320; padding:.1rem .35rem; border-radius:6px; border:1px solid #1e2b3a}
+
+    /* Small helper for callouts */
+    .callout{background:#071223; border:1px solid #1c2a3c; border-radius:12px; padding:1rem; color:#bcd;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="title">CSS Classwork — <span style="color:var(--accent)">display</span>, <span style="color:var(--accent2)">max-width</span>, <span style="color:var(--accent3)">z-index</span>, and <span style="color:#34d399">overflow</span></h1>
+      <p class="subtitle">A single-page demo for teens to tweak and learn by doing ✨</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- (A) MAX-WIDTH + Z-INDEX SCENE -->
+    <section class="panel">
+      <h2>Scene 1: max-width container + z-index layers</h2>
+      <p class="explain">This whole page sits in a <code>.container</code> with <code>max-width: 900px</code>. Below, the badges are absolutely positioned and layered using <code>z-index</code>.</p>
+
+      <div class="poster">
+        <span class="badge low">z-index: 1</span>
+        <div class="corner-confetti" aria-hidden="true"></div>
+        <span class="badge high" style="right:12px; left:auto;">z-index: 3</span>
+        <div class="box"></div>
+      </div>
+
+      <div class="callout" style="margin-top:1rem">
+        <strong>Try it:</strong> Change the numbers on <code>.badge.low</code> and <code>.badge.high</code> to see which element sits on top. Also change <code>max-width</code> to <code>600px</code> or <code>100%</code> and resize the browser.
+      </div>
+    </section>
+
+    <!-- (B) DISPLAY DEMOS -->
+    <section class="panel">
+      <h2>Scene 2: display types</h2>
+      <p class="explain">The <code>display</code> property controls how elements behave in the layout. Here are four common patterns.</p>
+
+      <div class="display-row block-demo">
+        <div class="tag">display: block</div>
+        <div class="box">I am a block – I take full width and start on a new line.</div>
+        <div class="box">Another block below me.</div>
+      </div>
+
+      <div style="height:.5rem"></div>
+
+      <div class="display-row inline-demo">
+        <div class="tag">display: inline</div>
+        <span class="pill">Inline 1</span>
+        <span class="pill">Inline 2</span>
+        <span class="pill">Inline 3 wraps with text like a sentence.</span>
+      </div>
+
+      <div style="height:.5rem"></div>
+
+      <div class="display-row inline-block-demo">
+        <div class="tag">display: inline-block</div>
+        <div class="tile">120×70</div>
+        <div class="tile">120×70</div>
+        <div class="tile">120×70</div>
+      </div>
+
+      <div style="height:.5rem"></div>
+
+      <div class="display-row flex-demo">
+        <div class="tag">display: flex</div>
+        <div class="card">Flex item</div>
+        <div class="card">Flex item grows</div>
+        <div class="card">Flex item wraps</div>
+      </div>
+
+      <div style="height:.5rem"></div>
+
+      <div class="display-row grid-demo">
+        <div class="tag">display: grid</div>
+        <div class="card">Grid cell</div>
+        <div class="card">Responsive columns</div>
+        <div class="card">Auto-fit</div>
+        <div class="card">Minmax</div>
+      </div>
+
+      <div class="callout" style="margin-top:1rem">
+        <strong>Try it:</strong> In the CSS, change <code>display</code> on each group (<code>block-demo</code>, <code>inline-demo</code>, etc.) and observe the differences.
+      </div>
+    </section>
+
+    <!-- (C) OVERFLOW DEMOS -->
+    <section class="panel">
+      <h2>Scene 3: overflow</h2>
+      <p class="explain">Overflow controls what happens when content is too big for its box.</p>
+
+      <div class="overflow-grid">
+        <div class="overflow-demo">
+          <div class="tag">overflow: auto</div>
+          <div class="demo-box scroll">
+            <p>Scroll me! Scroll me! Scroll me! Scroll me! Scroll me! Scroll me!</p>
+            <p>Scroll me! Scroll me! Scroll me! Scroll me! Scroll me! Scroll me!</p>
+            <p>Scroll me! Scroll me! Scroll me! Scroll me! Scroll me! Scroll me!</p>
+          </div>
+        </div>
+
+        <div class="overflow-demo">
+          <div class="tag">overflow: hidden</div>
+          <div class="demo-box hidden">
+            <p>Extra content is clipped and cannot be scrolled. Add more text… Add more text… Add more text… Add more text… Add more text…</p>
+          </div>
+        </div>
+
+        <div class="overflow-demo">
+          <div class="tag">overflow: visible (default)</div>
+          <div class="demo-box visible" style="position:relative">
+            <div style="position:absolute; right:-20px; top:10px; background:#16233a; border:1px solid #2a3b55; padding:.25rem .5rem; border-radius:8px;">I poke outside ↗</div>
+            <p>Content can spill out of the box.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:1rem">
+        <strong>Try it:</strong> Change the height of <code>.demo-box</code> and toggle <code>overflow</code> values to compare behaviors. Also try <code>overflow-x</code> / <code>overflow-y</code>.
+      </div>
+    </section>
+
+    <footer>
+      <p>Made for class: edit this file and experiment. ✍️ Tip: Use your browser devtools to toggle <code>z-index</code>, <code>display</code>, and <code>overflow</code> live.</p>
+    </footer>
+  </main>
+</body>
+</html>
